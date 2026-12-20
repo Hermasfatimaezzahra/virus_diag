@@ -26,7 +26,7 @@ def test_builder_construit_un_systeme_complet():
     assert len(system.train_set) == 240 and len(system.test_set) == 60
     system.train()
     assert system.evaluate()["accuracy"] >= 0.9
-    assert system.diagnose(PatientData(["fèvre", "toux"], 39.2, {"PCR": 1})) == "Infecté"
+    assert system.diagnose(PatientData(["fièvre", "toux"], 39.2, {"PCR": 1})) == "Infecté"
     assert system.diagnose(PatientData([], 36.8, {"PCR": 0})) == "Sain"
 
 
