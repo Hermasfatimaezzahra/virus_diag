@@ -9,11 +9,15 @@ def _sigmoid(z):
 
 
 class LogisticRegression(Model):
-    def __init__(self, learning_rate=0.1, epochs=500):
+    def __init__(self, learning_rate=0.1, epochs=500, optimizer=None):
         self._weights = None      # _ = interdit d'accès direct (encapsulation, p.138)
         self._bias = np.zeros(1)
-        self._optimizer = GradientDescent(learning_rate)
+        self._optimizer = optimizer or GradientDescent(learning_rate)
         self._epochs = epochs
+
+    def set_optimizer(self, optimizer):
+        """Change de stratégie d'optimisation."""
+        self._optimizer = optimizer
 
     def train(self, X, y):
         self._weights = np.zeros(X.shape[1])
