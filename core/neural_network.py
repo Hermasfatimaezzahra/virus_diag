@@ -6,12 +6,16 @@ from core.logistic_regression import _sigmoid
 
 
 class NeuralNetwork(Model):
-    def __init__(self, hidden=8, learning_rate=0.1, epochs=800, seed=0):
+    def __init__(self, hidden=8, learning_rate=0.1, epochs=800, seed=0, optimizer=None):
         self._hidden = hidden
-        self._optimizer = GradientDescent(learning_rate)
+        self._optimizer = optimizer or GradientDescent(learning_rate)
         self._epochs = epochs
         self._rng = np.random.default_rng(seed)
         self._W1 = self._b1 = self._W2 = self._b2 = None
+
+    def set_optimizer(self, optimizer):
+        """Change de stratégie d'optimisation."""
+        self._optimizer = optimizer
 
     def train(self, X, y):
         n = X.shape[1]
